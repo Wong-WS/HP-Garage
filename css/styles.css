@@ -310,7 +310,11 @@ nav ul li a:hover::after {
 }
 
 /* Specific logo sizing */
-.brand img[alt="Benelli"],
+.brand img[alt="Benelli"] {
+    max-height: 120px; /* Even larger for better visibility */
+    transform: scale(1.4);
+}
+
 .brand img[alt="Harley-Davidson"] {
     max-height: 100px; /* Larger than the standard 80px */
     transform: scale(1.2);
