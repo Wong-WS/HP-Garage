@@ -316,16 +316,21 @@ nav ul li a:hover::after {
 }
 
 .brand img[alt="Harley-Davidson"] {
-    max-height: 100px; /* Larger than the standard 80px */
-    transform: scale(1.2);
+    max-height: 115px; /* Bigger than before */
+    transform: scale(1.35);
 }
 
-.brand img[alt="Suzuki"],
 .brand img[alt="Kawasaki"],
 .brand img[alt="Honda"] {
     max-height: 95px; /* Slightly larger than the standard 80px */
     transform: scale(1.15);
 }
+
+.brand img[alt="Suzuki"] {
+    max-height: 95px;
+    transform: scale(1.2);  /* 40% bigger */
+}
+/* Suzuki back to standard size - no special rule needed */
 
 @keyframes scrollBrands {
     0% {
