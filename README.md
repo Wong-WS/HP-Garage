@@ -46,4 +46,4 @@ hp-garage/
 
 ## Getting Started
 
-To view the website, simply open the `index.html` file in any modern web browser.
+To view the website, simply open the `index.html` file in any modern web browser. TEST
