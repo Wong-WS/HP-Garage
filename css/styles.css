@@ -895,6 +895,13 @@ footer {
         display: none;
     }
     
+    /* Fix hero background on mobile devices */
+    #home {
+        background-attachment: scroll;
+        background-size: cover;
+        background-position: center center;
+    }
+    
     .section-title {
         font-size: 2rem;
     }

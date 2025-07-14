@@ -1,3 +1,20 @@
+// Scroll to top on page refresh
+if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+}
+
+// Force scroll to top on page load/refresh
+window.addEventListener('beforeunload', function() {
+    window.scrollTo(0, 0);
+});
+
+// Also ensure we start at the top when the page loads
+window.addEventListener('load', function() {
+    setTimeout(function() {
+        window.scrollTo(0, 0);
+    }, 100);
+});
+
 // Mobile Menu Toggle
 document.addEventListener('DOMContentLoaded', function() {
     // Reviews slider functionality
