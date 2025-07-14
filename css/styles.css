@@ -316,6 +316,13 @@ nav ul li a:hover::after {
     transform: scale(1.2);
 }
 
+.brand img[alt="Suzuki"],
+.brand img[alt="Kawasaki"],
+.brand img[alt="Honda"] {
+    max-height: 95px; /* Slightly larger than the standard 80px */
+    transform: scale(1.15);
+}
+
 @keyframes scrollBrands {
     0% {
         transform: translateX(0);
