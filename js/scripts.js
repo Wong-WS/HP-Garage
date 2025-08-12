@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Calculate visible cards based on container width
         const sliderWidth = reviewSlider.parentElement.offsetWidth;
         const visibleCards = Math.floor(sliderWidth / cardWidth);
-        const maxIndex = reviewCards.length - visibleCards;
+        const maxIndex = Math.max(0, reviewCards.length - visibleCards);
         
         // Prevent going out of bounds
         if (currentIndex > maxIndex) currentIndex = maxIndex;
@@ -41,9 +41,14 @@ document.addEventListener('DOMContentLoaded', function() {
         // Move slider
         reviewSlider.style.transform = `translateX(-${currentIndex * cardWidth}px)`;
         
-        // Update dots
+        // Update dots - show dots for all possible positions
         reviewDots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
+            if (index <= maxIndex) {
+                dot.style.display = 'block';
+                dot.classList.toggle('active', index === currentIndex);
+            } else {
+                dot.style.display = 'none';
+            }
         });
         
         // Show/hide navigation buttons
@@ -67,8 +72,14 @@ document.addEventListener('DOMContentLoaded', function() {
     // Dot click handlers
     reviewDots.forEach((dot, index) => {
         dot.addEventListener('click', () => {
-            currentIndex = index;
-            updateSlider();
+            const sliderWidth = reviewSlider.parentElement.offsetWidth;
+            const visibleCards = Math.floor(sliderWidth / cardWidth);
+            const maxIndex = Math.max(0, reviewCards.length - visibleCards);
+            
+            if (index <= maxIndex) {
+                currentIndex = index;
+                updateSlider();
+            }
         });
     });
     
