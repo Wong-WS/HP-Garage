@@ -266,7 +266,7 @@ document.addEventListener('DOMContentLoaded', function() {
             mapIframe.style.display = 'block';
             mapIframe.loading = 'lazy';
             mapIframe.referrerPolicy = 'no-referrer-when-downgrade';
-            mapIframe.src = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.8668157407477!2d151.2141553!3d-33.9397087!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12b1f02994c3d1%3A0x8e17b6186350c8c0!2sUnit%207%2F45%20Green%20St%2C%20Banksmeadow%20NSW%202019%2C%20Australia!5e0!3m2!1sen!2sus!4v1656379524736!5m2!1sen!2sus`;
+            mapIframe.src = `https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d652.602412731222!2d151.21182712618932!3d-33.944378103883864!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6b12b1559de5e001%3A0x31a650eb5027516d!2sHP%20Garage%20%7C%20Sydney%20Motorcycle%20Service%20%26%20Repairs!5e0!3m2!1sen!2smy!4v1756337765978!5m2!1sen!2smy`;
             mapIframe.title = 'HP Garage Location';
             
             mapContainer.appendChild(mapIframe);
