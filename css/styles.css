@@ -172,7 +172,7 @@ nav ul li a:hover::after {
 /* Hero Section */
 #home {
     height: 100vh;
-    background-image: url('../images/hero-two.jpg');
+    background-image: url('../images/landing-page.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -357,6 +357,124 @@ nav ul li a:hover::after {
 #reviews {
     background-color: var(--darker);
     padding: 6rem 0;
+}
+
+/* Instagram Section */
+#instagram {
+    background-color: var(--gray);
+    padding: 6rem 0;
+}
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.instagram-card {
+    background-color: var(--darker);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--light);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.instagram-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.instagram-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+}
+
+.instagram-card-image img,
+.instagram-card-image video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.video-sound-btn {
+    position: absolute;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    background: rgba(0, 0, 0, 0.55);
+    border: none;
+    color: white;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: var(--transition);
+    z-index: 2;
+}
+
+.video-sound-btn:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+.instagram-card-body {
+    padding: 1.25rem 1.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.instagram-card-label {
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0;
+}
+
+.instagram-card-label i {
+    color: #833ab4;
+    font-size: 1rem;
+}
+
+.instagram-view-btn {
+    display: inline-block;
+    padding: 0.5rem 1.25rem;
+    background-color: var(--red);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.instagram-card:hover .instagram-view-btn {
+    background-color: var(--red-dark);
+}
+
+.instagram-cta-wrapper {
+    text-align: center;
+    margin-top: 3rem;
+}
+
+.instagram-cta-wrapper .cta-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
 }
 
 .reviews-slider-container {
@@ -925,6 +1043,10 @@ footer {
     .services-grid {
         grid-template-columns: 1fr;
         gap: 2rem;
+    }
+
+    .instagram-grid {
+        grid-template-columns: 1fr;
     }
 
     nav {

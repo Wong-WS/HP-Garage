@@ -285,4 +285,16 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Initialize map with a slight delay to ensure smooth page load
     setTimeout(initMap, 1000);
+
+    // Video sound toggle
+    const soundBtn = document.querySelector('.video-sound-btn');
+    if (soundBtn) {
+        soundBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const video = this.closest('.instagram-card-image').querySelector('video');
+            video.muted = !video.muted;
+            this.querySelector('i').className = video.muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+        });
+    }
 });
