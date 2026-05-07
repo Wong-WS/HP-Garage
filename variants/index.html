@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HP Garage — Design Variants</title>
+    <link rel="icon" type="image/png" href="../images/icon.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0a0a0a;
+        --surface: #141414;
+        --surface-2: #1c1c1c;
+        --border: #2a2a2a;
+        --text: #f5f5f5;
+        --muted: #8a8a8a;
+        --red: #e31e24;
+        --amber: #d97706;
+        --gold: #c8a456;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        font-family: 'Roboto', sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        min-height: 100vh;
+      }
+      .wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 3.5rem;
+      }
+      .eyebrow {
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.75rem;
+      }
+      h1 {
+        font-family: 'DM Serif Text', serif;
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        line-height: 1.1;
+        margin-bottom: 1rem;
+      }
+      .lede {
+        max-width: 640px;
+        margin: 0 auto;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 1.5rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease, border-color 0.3s ease;
+      }
+      .card:hover { transform: translateY(-4px); }
+      .card.v1 { border-top: 3px solid var(--red); }
+      .card.v2 { border-top: 3px solid var(--amber); }
+      .card.v3 { border-top: 3px solid var(--gold); }
+      .card.v1:hover { border-color: var(--red); }
+      .card.v2:hover { border-color: var(--amber); }
+      .card.v3:hover { border-color: var(--gold); }
+      .swatches {
+        display: flex;
+        gap: 0.4rem;
+        margin-bottom: 1.25rem;
+      }
+      .swatch {
+        width: 18px; height: 18px;
+        border-radius: 50%;
+        border: 1px solid rgba(255,255,255,0.1);
+      }
+      .tag {
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+      .v1 .tag { color: var(--red); }
+      .v2 .tag { color: var(--amber); }
+      .v3 .tag { color: var(--gold); }
+      .card h2 {
+        font-family: 'Oswald', sans-serif;
+        font-size: 1.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.75rem;
+      }
+      .v3 h2 { font-family: 'DM Serif Text', serif; text-transform: none; letter-spacing: 0; }
+      .card p.desc {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-bottom: 1.5rem;
+      }
+      .vibes {
+        list-style: none;
+        margin-bottom: 1.5rem;
+        font-size: 0.88rem;
+      }
+      .vibes li {
+        padding: 0.4rem 0;
+        border-bottom: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .vibes li:last-child { border-bottom: none; }
+      .vibes li strong {
+        color: var(--text);
+        font-weight: 500;
+      }
+      .actions {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      .btn-primary {
+        display: block;
+        text-align: center;
+        padding: 0.85rem 1rem;
+        font-family: 'Oswald', sans-serif;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.85rem;
+        transition: background 0.2s ease, transform 0.2s ease;
+      }
+      .v1 .btn-primary { background: var(--red); }
+      .v2 .btn-primary { background: var(--amber); }
+      .v3 .btn-primary { background: var(--gold); color: #1a1a1a; }
+      .btn-primary:hover { transform: translateY(-1px); }
+      .v1 .btn-primary:hover { background: #ff2a31; }
+      .v2 .btn-primary:hover { background: #ea8716; }
+      .v3 .btn-primary:hover { background: #e0b96c; }
+      .sub-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0.4rem;
+      }
+      .sub-links a {
+        display: block;
+        text-align: center;
+        padding: 0.6rem 0.4rem;
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-decoration: none;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        transition: color 0.2s ease, border-color 0.2s ease;
+      }
+      .sub-links a:hover { color: var(--text); }
+      .v1 .sub-links a:hover { border-color: var(--red); }
+      .v2 .sub-links a:hover { border-color: var(--amber); }
+      .v3 .sub-links a:hover { border-color: var(--gold); }
+      footer {
+        margin-top: 4rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      footer a { color: var(--text); text-decoration: none; }
+      footer a:hover { text-decoration: underline; }
+      .original-link {
+        display: inline-block;
+        margin-top: 0.5rem;
+        font-family: 'Oswald', sans-serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--border);
+      }
+      .note {
+        margin-top: 2rem;
+        padding: 1.25rem 1.5rem;
+        background: var(--surface);
+        border-left: 3px solid var(--gold);
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .note strong { color: var(--text); font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">HP Garage · Design Variants</p>
+        <h1>Three directions, one workshop.</h1>
+        <p class="lede">
+          Same dark theme, same content, three different visual treatments.
+          Open each one, see how it feels, then tell me which way to push.
+        </p>
+      </header>
+
+      <div class="grid">
+        <article class="card v1">
+          <div class="swatches">
+            <span class="swatch" style="background:#0a0a0a"></span>
+            <span class="swatch" style="background:#1c1c1c"></span>
+            <span class="swatch" style="background:#e31e24"></span>
+            <span class="swatch" style="background:#f5f5f5"></span>
+          </div>
+          <p class="tag">Variant 01</p>
+          <h2>Stealth</h2>
+          <p class="desc">
+            Closest to the current site, just polished and expanded. Pure black,
+            signature red, sharp edges, racing aesthetic.
+          </p>
+          <ul class="vibes">
+            <li><strong>Mood:</strong> Performance, focused, minimal</li>
+            <li><strong>Type:</strong> Oswald uppercase headings</li>
+            <li><strong>Best for:</strong> Sportbike riders, track day crowd</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="v1-stealth/index.html">Open Homepage →</a>
+            <div class="sub-links">
+              <a href="v1-stealth/services-pricing.html">Pricing</a>
+              <a href="v1-stealth/blog.html">Blog</a>
+              <a href="v1-stealth/service-detail.html">Service</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card v2">
+          <div class="swatches">
+            <span class="swatch" style="background:#15120e"></span>
+            <span class="swatch" style="background:#2a231a"></span>
+            <span class="swatch" style="background:#d97706"></span>
+            <span class="swatch" style="background:#f0e9dd"></span>
+          </div>
+          <p class="tag">Variant 02</p>
+          <h2>Workshop</h2>
+          <p class="desc">
+            Industrial heritage. Charcoal warm-tinted base, amber & copper
+            accents, hand-built feel. Like a real garage with 20 years of stories.
+          </p>
+          <ul class="vibes">
+            <li><strong>Mood:</strong> Honest, weathered, hand-built</li>
+            <li><strong>Type:</strong> Oswald + DM Serif pull-quotes</li>
+            <li><strong>Best for:</strong> Cruisers, heritage bikes, custom owners</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="v2-workshop/index.html">Open Homepage →</a>
+            <div class="sub-links">
+              <a href="v2-workshop/services-pricing.html">Pricing</a>
+              <a href="v2-workshop/blog.html">Blog</a>
+              <a href="v2-workshop/service-detail.html">Service</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card v3">
+          <div class="swatches">
+            <span class="swatch" style="background:#0d0d0d"></span>
+            <span class="swatch" style="background:#1e1e1e"></span>
+            <span class="swatch" style="background:#c8a456"></span>
+            <span class="swatch" style="background:#f5f0e6"></span>
+          </div>
+          <p class="tag">Variant 03</p>
+          <h2>Premium</h2>
+          <p class="desc">
+            Boutique custom builder. Deep black, champagne gold, generous
+            whitespace, editorial layout. Refined and considered.
+          </p>
+          <ul class="vibes">
+            <li><strong>Mood:</strong> Editorial, considered, high-end</li>
+            <li><strong>Type:</strong> DM Serif Text dominant</li>
+            <li><strong>Best for:</strong> Premium brands, custom builds, restoration work</li>
+          </ul>
+          <div class="actions">
+            <a class="btn-primary" href="v3-premium/index.html">Open Homepage →</a>
+            <div class="sub-links">
+              <a href="v3-premium/services-pricing.html">Pricing</a>
+              <a href="v3-premium/blog.html">Blog</a>
+              <a href="v3-premium/service-detail.html">Service</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        <strong>What's in each variant:</strong> Each direction includes a
+        full upgraded homepage, a combined Services & Pricing page, a Blog
+        landing with one full sample article, and a Service detail page
+        (General Servicing). All four pages are linked together, fully
+        responsive, with the new CTAs and sticky mobile bottom bar.
+      </div>
+
+      <footer>
+        <p>Compare with current live site:</p>
+        <a class="original-link" href="../index.html">Open Original →</a>
+      </footer>
+    </div>
+  </body>
+</html>
