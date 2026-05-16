@@ -3,652 +3,326 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Professional motorcycle service & repairs in Banksmeadow, NSW. Located near Sydney Airport, serving inner south Sydney suburbs. Expert mechanic Hendy with 20+ years experience."
-    />
-    <meta
-      name="keywords"
-      content="motorcycle service Banksmeadow, motorcycle repairs Sydney Airport, bike service NSW, motorcycle mechanic inner south Sydney, HP Garage Banksmeadow"
-    />
-    <meta name="geo.region" content="AU-NSW" />
-    <meta name="geo.placename" content="Banksmeadow" />
-    <meta name="geo.position" content="-33.944378;151.211827" />
-    <meta name="ICBM" content="-33.944378, 151.211827" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://hpgarage.com/" />
+    <meta name="description" content="HP Garage - Banksmeadow motorcycle service & repairs. 20+ years expertise from Hendy, all brands welcome." />
     <title>HP Garage | Motorcycle Service & Repairs Banksmeadow NSW</title>
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/x-icon" href="images/icon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/icon.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="images/icon.png" />
-    <link rel="apple-touch-icon" href="images/icon.png" />
-    <link rel="shortcut icon" href="images/icon.png" />
-
+    <link rel="icon" type="image/png" href="images/icon.png" />
     <link rel="stylesheet" href="css/styles.css" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Local Business Structured Data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "@id": "https://hpgarage.com/",
-        "name": "HP Garage",
-        "alternateName": "HP Garage Sydney Motorcycle Service & Repairs",
-        "description": "Professional motorcycle service and repairs in Banksmeadow, NSW. Expert mechanic with 20+ years experience serving inner south Sydney suburbs.",
-        "url": "https://hpgarage.com/",
-        "telephone": "+61430006887",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "Unit 7, 9 Meadow Way",
-          "addressLocality": "Banksmeadow",
-          "addressRegion": "NSW",
-          "postalCode": "2019",
-          "addressCountry": "AU"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": -33.944378,
-          "longitude": 151.211827
-        },
-        "areaServed": [
-          {
-            "@type": "Place",
-            "name": "Banksmeadow, NSW"
-          },
-          {
-            "@type": "Place",
-            "name": "Inner South Sydney"
-          },
-          {
-            "@type": "Place",
-            "name": "Sydney Airport Area"
-          }
-        ],
-        "openingHours": ["Mo-Fr 09:00-17:00", "Sa 09:00-13:00"],
-        "services": [
-          "Motorcycle Service",
-          "Motorcycle Repairs",
-          "Motorcycle Diagnostics",
-          "Track Preparation",
-          "Custom Builds"
-        ],
-        "priceRange": "$$"
-      }
-    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=Oswald:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <!-- Header Section -->
+
+    <!-- Header -->
     <header id="header">
       <div class="container">
         <div class="logo">
-          <a href="#home" class="logo-container">
-            <img
-              src="images/Hendy-motorcycle.png"
-              alt="Hendy motorcycle"
-              class="logo-img"
-            />
+          <a href="index.html" class="logo-container" aria-label="HP Garage home">
+            <img src="images/Hendy-motorcycle.png" alt="" class="logo-img" />
             <h2>HP Garage</h2>
           </a>
         </div>
-        <nav>
+        <nav aria-label="Main navigation">
           <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#services">Services</a></li>
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="services-pricing.html">Services & Pricing</a></li>
+            <li><a href="blog.html">Blog</a></li>
             <li><a href="#contact">Contact</a></li>
           </ul>
         </nav>
-        <div class="hamburger">
-          <span></span>
-          <span></span>
-          <span></span>
+        <a href="#contact" class="cta-button primary header-cta small">Book a Service</a>
+        <div class="hamburger" aria-label="Open menu" role="button" tabindex="0">
+          <span></span><span></span><span></span>
         </div>
       </div>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section id="home">
       <div class="overlay"></div>
       <div class="hero-content">
-        <div class="hero-logo">
-          <h1>HP Garage</h1>
-        </div>
-        <h2>
-          Banksmeadow Motorcycle Service & Repair Shop - Near Sydney Airport
-        </h2>
-        <a href="#contact" class="cta-button">Contact Us</a>
-      </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about">
-      <div class="container">
-        <h2 class="section-title">About Us</h2>
-        <div class="about-content">
-          <p>
-            Your trusted local shop in <strong>Banksmeadow, NSW</strong> for
-            expert motorcycle repairs and custom builds, conveniently located
-            near <strong>Sydney Airport</strong> in inner south Sydney. With
-            over 20 years of experience, Hendy, our skilled mechanic, is
-            dedicated to keeping your bike in top shape—whether it's a quick
-            adjustment, performance upgrade, or complete restoration.
-          </p>
-          <p>
-            From cruisers to sport bikes, we've got you covered year-round. At
-            HP Garage, we don't just fix bikes – we build with passion. Visit us
-            today and give your ride the care it deserves!
-          </p>
+        <h1>HP Garage</h1>
+        <p class="hero-sub">Banksmeadow Motorcycle Service & Repairs</p>
+        <div class="hero-actions">
+          <a href="#contact" class="cta-button primary">Book a Service</a>
+          <a href="services-pricing.html" class="cta-button outline">Get a Quote</a>
         </div>
       </div>
     </section>
 
-    <!-- Brand Showcase Section -->
-    <section id="brands">
+    <!-- Services overview -->
+    <section id="services-overview">
       <div class="container">
-        <div class="title-container">
-          <h2 class="section-title">Brands we service</h2>
-          <span class="brand-subtitle">all brands on two wheels</span>
+        <h2 class="section-title">What we do</h2>
+        <div class="accent-bar"></div>
+        <div class="services-overview-grid">
+          <article class="service-overview-card">
+            <div class="icon"><i class="fas fa-motorcycle"></i></div>
+            <h3>General Servicing</h3>
+            <p>Scheduled maintenance, oil changes, and full safety checks to keep your bike running right.</p>
+            <a href="service-detail.html" class="learn-more">Learn more &rarr;</a>
+          </article>
+          <article class="service-overview-card">
+            <div class="icon"><i class="fas fa-tachometer-alt"></i></div>
+            <h3>Performance Upgrades</h3>
+            <p>Track-day prep, exhaust work, suspension and tuning to get more out of your machine.</p>
+            <a href="service-detail.html" class="learn-more">Learn more &rarr;</a>
+          </article>
+          <article class="service-overview-card">
+            <div class="icon"><i class="fas fa-cog"></i></div>
+            <h3>Custom Builds</h3>
+            <p>From restorations to full custom builds - bespoke work delivered with two decades of expertise.</p>
+            <a href="service-detail.html" class="learn-more">Learn more &rarr;</a>
+          </article>
         </div>
-        <div class="brand-slider">
-          <div class="brand-container">
-            <div class="brand">
-              <img src="images/logo/Aprilia-logo.svg.png" alt="Aprilia" />
-            </div>
-            <div class="brand">
-              <img
-                src="images/logo/Benelli-removebg-preview.png"
-                alt="Benelli"
-              />
-            </div>
-            <div class="brand"><img src="images/logo/BMW.png" alt="BMW" /></div>
-            <div class="brand">
-              <img src="images/logo/Ducati.png" alt="Ducati" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/kawasaki.png" alt="Kawasaki" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/yamaha.png" alt="Yamaha" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/Suzuki.png" alt="Suzuki" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/Honda.png" alt="Honda" />
-            </div>
-            <div class="brand"><img src="images/logo/KTM.png" alt="KTM" /></div>
-            <div class="brand">
-              <img src="images/logo/Triumph.webp" alt="Triumph" />
-            </div>
-            <div class="brand">
-              <img
-                src="images/logo/harley-davidson.png"
-                alt="Harley-Davidson"
-              />
-            </div>
-            <div class="brand">
-              <img src="images/logo/motor_guzzi.jpg" alt="Motor Guzzi" />
-            </div>
+      </div>
+    </section>
 
-            <!-- Duplicate brands for continuous loop -->
-            <div class="brand">
-              <img src="images/logo/Aprilia-logo.svg.png" alt="Aprilia" />
-            </div>
-            <div class="brand">
-              <img
-                src="images/logo/Benelli-removebg-preview.png"
-                alt="Benelli"
-              />
-            </div>
-            <div class="brand"><img src="images/logo/BMW.png" alt="BMW" /></div>
-            <div class="brand">
-              <img src="images/logo/Ducati.png" alt="Ducati" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/kawasaki.png" alt="Kawasaki" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/yamaha.png" alt="Yamaha" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/Suzuki.png" alt="Suzuki" />
-            </div>
-            <div class="brand">
-              <img src="images/logo/Honda.png" alt="Honda" />
-            </div>
-            <div class="brand"><img src="images/logo/KTM.png" alt="KTM" /></div>
-            <div class="brand">
-              <img src="images/logo/Triumph.webp" alt="Triumph" />
-            </div>
-            <div class="brand">
-              <img
-                src="images/logo/harley-davidson.png"
-                alt="Harley-Davidson"
-              />
-            </div>
-            <div class="brand">
-              <img src="images/logo/motor_guzzi.jpg" alt="Motor Guzzi" />
-            </div>
+    <!-- Featured Work -->
+    <section id="featured-work">
+      <div class="container">
+        <h2 class="section-title">Featured Work</h2>
+        <div class="accent-bar"></div>
+        <div class="gallery-grid">
+          <div class="gallery-item"><img src="images/motorbike-front.jpg" alt="Motorcycle front" loading="lazy" /></div>
+          <div class="gallery-item"><img src="images/motorbike-back.jpg" alt="Motorcycle rear" loading="lazy" /></div>
+          <div class="gallery-item"><img src="images/garage.jpg" alt="HP Garage workshop" loading="lazy" /></div>
+          <div class="gallery-item"><img src="images/hero-two.jpg" alt="Workshop in action" loading="lazy" /></div>
+          <div class="gallery-item"><img src="images/landing-page.jpg" alt="Customer bike" loading="lazy" /></div>
+          <div class="gallery-item"><img src="images/major_service.JPG" alt="Major service work" loading="lazy" /></div>
+        </div>
+        <div class="gallery-cta">
+          <a href="https://www.instagram.com/hpgarage_performance" target="_blank" rel="noopener" class="cta-button ghost">View Gallery</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why">
+      <div class="container">
+        <h2 class="section-title">Why HP Garage</h2>
+        <div class="accent-bar"></div>
+        <div class="why-grid">
+          <div class="why-card">
+            <div class="icon"><i class="fas fa-award"></i></div>
+            <h3>20+ Years Experience</h3>
+            <p>Hands-on expertise from Hendy, master mechanic.</p>
+          </div>
+          <div class="why-card">
+            <div class="icon"><i class="fas fa-tools"></i></div>
+            <h3>All Brands Serviced</h3>
+            <p>Cruisers, sport bikes, naked, adventure - we cover them all.</p>
+          </div>
+          <div class="why-card">
+            <div class="icon"><i class="fas fa-handshake"></i></div>
+            <h3>Honest, Transparent Pricing</h3>
+            <p>You'll see the price before we start the work.</p>
+          </div>
+          <div class="why-card">
+            <div class="icon"><i class="fas fa-flag-checkered"></i></div>
+            <h3>Track Day Specialists</h3>
+            <p>Performance upgrades and race prep done right.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Mechanic Spotlight Section -->
+    <!-- Brand strip -->
+    <section id="brands">
+      <div class="container">
+        <h2 class="section-title">Brands We Service</h2>
+        <div class="accent-bar"></div>
+        <div class="brand-slider">
+          <div class="brand-container">
+            <div class="brand"><img src="images/logo/Aprilia-logo.svg.png" alt="Aprilia" /></div>
+            <div class="brand"><img src="images/logo/Benelli-removebg-preview.png" alt="Benelli" /></div>
+            <div class="brand"><img src="images/logo/BMW.png" alt="BMW" /></div>
+            <div class="brand"><img src="images/logo/Ducati.png" alt="Ducati" /></div>
+            <div class="brand"><img src="images/logo/kawasaki.png" alt="Kawasaki" /></div>
+            <div class="brand"><img src="images/logo/yamaha.png" alt="Yamaha" /></div>
+            <div class="brand"><img src="images/logo/Suzuki.png" alt="Suzuki" /></div>
+            <div class="brand"><img src="images/logo/Honda.png" alt="Honda" /></div>
+            <div class="brand"><img src="images/logo/KTM.png" alt="KTM" /></div>
+            <div class="brand"><img src="images/logo/Triumph.webp" alt="Triumph" /></div>
+            <div class="brand"><img src="images/logo/harley-davidson.png" alt="Harley-Davidson" /></div>
+            <div class="brand"><img src="images/logo/motor_guzzi.jpg" alt="Motor Guzzi" /></div>
+            <!-- duplicate for seamless loop -->
+            <div class="brand"><img src="images/logo/Aprilia-logo.svg.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/Benelli-removebg-preview.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/BMW.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/Ducati.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/kawasaki.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/yamaha.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/Suzuki.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/Honda.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/KTM.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/Triumph.webp" alt="" /></div>
+            <div class="brand"><img src="images/logo/harley-davidson.png" alt="" /></div>
+            <div class="brand"><img src="images/logo/motor_guzzi.jpg" alt="" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mechanic spotlight -->
     <section id="mechanic">
       <div class="container">
         <div class="mechanic-content">
           <div class="mechanic-image">
-            <img
-              src="images/hendy.jpg"
-              alt="Hendy - Master Mechanic at HP Garage"
-            />
+            <img src="images/hendy.jpg" alt="Hendy - Master Mechanic at HP Garage" />
           </div>
           <div class="mechanic-info">
             <h2 class="section-title">Meet Our Expert</h2>
             <h3>Hendy - Master Mechanic</h3>
             <p>
-              Meet Hendy, our master mechanic and trusted advisor. With over 20
-              years of experience in the field, no problem can stay hidden once
-              Hendy puts his hands on your bike. Combining his talent and
-              passion, he's committed to providing bespoke service to all our
-              customers and is here to exceed your expectations on any repairs
-              and services.
+              Meet Hendy, our master mechanic and trusted advisor. With over 20 years of experience in the field, no problem can stay hidden once Hendy puts his hands on your bike. Combining his talent and passion, he's committed to providing bespoke service to all our customers and is here to exceed your expectations on any repairs and services.
             </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services">
+    <!-- Reviews -->
+    <section id="reviews">
       <div class="container">
-        <h2 class="section-title">Our Services</h2>
-        <div class="services-grid">
-          <!-- Service Card 1 -->
-          <div class="service-card">
-            <div class="service-image">
-              <img
-                src="images/garage.jpg"
-                alt="Motorcycle maintenance"
-                class="service-img"
-              />
-            </div>
-            <h3>General Maintenance & Service</h3>
-            <p>
-              Our mechanic suggests that service should be done every 5000 km to
-              achieve the best optimal results in performance and preservation
-              for your bike. With the right knowledge & skills, we are here to
-              ensure your bike leaves HP Garage in its top shape.
-            </p>
-          </div>
-
-          <!-- Service Card: Minor Service -->
-          <div class="service-card">
-            <div class="service-image">
-              <img
-                src="images/minor_service.jpg"
-                alt="Minor motorcycle service"
-                class="service-img"
-              />
-            </div>
-            <h3>Minor Service</h3>
-            <ul class="service-list">
-              <li>Oil & oil filter replacement</li>
-              <li>Coolant level check</li>
-              <li>Air filter clean or replace</li>
-              <li>Clutch adjustment (if needed)</li>
-              <li>Clean & adjust chain sprocket</li>
-              <li>Tyre tread and air pressure check</li>
-              <li>Brake pad & disc wear check</li>
-            </ul>
-          </div>
-
-          <!-- Service Card: Major Service -->
-          <div class="service-card">
-            <div class="service-image">
-              <img
-                src="images/major_service.JPG"
-                alt="Major motorcycle service"
-                class="service-img"
-              />
-            </div>
-            <h3>Major Service</h3>
-            <ul class="service-list">
-              <li>Oil & oil filter replacement</li>
-              <li>Coolant level check</li>
-              <li>Air filter clean or replace</li>
-              <li>Clutch adjustments</li>
-              <li>Clean & adjust chain sprocket</li>
-              <li>Tyre tread and air pressure check</li>
-              <li>Brake pad & disc wear check</li>
-              <li>Replace spark plug</li>
-              <li>Valve clearance check & adjustment (if needed)</li>
-            </ul>
-          </div>
-
-          <!-- Service Card 2 -->
-          <div class="service-card">
-            <div class="service-image">
-              <img
-                src="images/motorbike-front.jpg"
-                alt="Motorcycle diagnostics"
-                class="service-img"
-              />
-            </div>
-            <h3>Diagnostics & Major Repairs</h3>
-            <p>
-              Engine Light On? Losing Power? Hearing Strange Noise while riding?
-              HP Garage is here to help! We offer comprehensive diagnostics
-              using cutting-edge technology to identify the root cause of your
-              machine's problem. Ultimately, our goal is to help you regain your
-              confidence while riding and build a long-lasting relationship with
-              your bike.
-            </p>
-            <button class="service-more-btn">More</button>
-            <div class="service-details">
-              <ul>
-                <li>Electrical Diagnostics</li>
-                <li>Mechanical Troubleshooting</li>
-                <li>Carburettor Synchronisation</li>
-                <li>Transmission repair</li>
-                <li>Engine rebuild</li>
-              </ul>
+        <h2 class="section-title">Customer Reviews</h2>
+        <div class="accent-bar"></div>
+        <div class="reviews-slider-container">
+          <button class="review-nav-btn prev-btn" aria-label="Previous review"><i class="fas fa-chevron-left"></i></button>
+          <div class="reviews-slider">
+            <div class="reviews-track">
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"My bike went super smoooooth after being serviced at HP Garage! They were very detail on servicing my bike and gave a very good suggestion on which part that needs to be change or maybe just need to be cleaned up! Beyond amazing honestly speaking. The service time is quick too! And fair price as well. Very very reliable place to service your bike!"</p>
+                <p class="review-author">- Ari Iswara</p>
+              </div>
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Been using his service for years always transparent with everything and never disappointed. Very recommended!!! There is no doubt about his mechanical skills. Thanks Hendy for always make bike smooth"</p>
+                <p class="review-author">- Andi William</p>
+              </div>
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Great service by HP Garage. Travel 45 mins to get here and it was totally worth it! Did an oil change, exhaust adjustment and tons of small adjustments ( Throttle , suspension, brakes … ). Everything is customised to my preferences and I loved it! More importantly fair pricing as well , please come visit this work shop , you're missing out lol . Thank you Hendy"</p>
+                <p class="review-author">- Isaac Cheng</p>
+              </div>
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Just had a big service for my Yamaha R6 done by Hendy at HP Garage. Got new tyre, coolant, brake flush, air filter, battery and a full inspection. The bike has been lowered with a custom kit before and he swapped it back to original R6 and I honestly couldn't be happier. He went above and beyond, even cleaned the bike and handed it back in perfect condition. His pricing was incredibly competitive compared to other quotes I received, and the quality of service was next level. I've definitely found my go-to mechanic. Highly recommend Hendy to anyone who values great work."</p>
+                <p class="review-author">- Lawrence Tino</p>
+              </div>
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Best place to get your bike sorted out, from minor to major service, tires replacement or any kind of repair and maintenance, owner is really helpful and honest which made the place is your perfect go to Bike shop. Been using the services for many years and will continue on in the future for the 5 star services"</p>
+                <p class="review-author">- Henry</p>
+              </div>
+              <div class="review-card">
+                <div class="review-stars" aria-label="5 stars">
+                  <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">"Great motorcycle repair done by HP Garage! Fixed my Ninja's engine leak within an hour. Very happy with the results and comes with fair pricing! Gave them a call , get a quote and bring to the shop. Highly recommend this place for services and upgrade advice !!! THANK YOU HENDY"</p>
+                <p class="review-author">- 金蘭儒</p>
+              </div>
             </div>
           </div>
-
-          <!-- Service Card 3 -->
-          <div class="service-card">
-            <div class="service-image">
-              <img
-                src="images/motorbike-back.jpg"
-                alt="Motorcycle customization"
-                class="service-img"
-              />
-            </div>
-            <h3>Track Ready and Customization</h3>
-            <p>
-              Planning to get a performance upgrade for your track day? HP
-              Garage will be your solution to all your track needs and
-              customization, helping you to optimize your bike's performance and
-              gain competitive edge on the race track.
-            </p>
+          <button class="review-nav-btn next-btn" aria-label="Next review"><i class="fas fa-chevron-right"></i></button>
+          <div class="review-indicators">
+            <span class="review-dot active" data-index="0" role="button" aria-label="Review 1"></span>
+            <span class="review-dot" data-index="1" role="button" aria-label="Review 2"></span>
+            <span class="review-dot" data-index="2" role="button" aria-label="Review 3"></span>
+            <span class="review-dot" data-index="3" role="button" aria-label="Review 4"></span>
+            <span class="review-dot" data-index="4" role="button" aria-label="Review 5"></span>
+            <span class="review-dot" data-index="5" role="button" aria-label="Review 6"></span>
           </div>
+        </div>
+        <div class="google-reviews-link">
+          <a href="https://www.google.com/search?q=HP+Garage+Sydney+Motorcycle+Service+Reviews" target="_blank" rel="noopener" class="btn">
+            <i class="fab fa-google"></i> See More on Google
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Instagram Section -->
+    <!-- Instagram -->
     <section id="instagram">
       <div class="container">
         <h2 class="section-title">Instagram</h2>
+        <div class="accent-bar"></div>
         <div class="instagram-grid">
-          <!-- Post 1 -->
-          <a
-            href="https://www.instagram.com/p/DTNFRwBkS0G/?img_index=1"
-            target="_blank"
-            class="instagram-card"
-            aria-label="View Instagram post by HP Garage"
-          >
+          <a href="https://www.instagram.com/p/DTNFRwBkS0G/?img_index=1" target="_blank" rel="noopener" class="instagram-card" aria-label="View Instagram post">
             <div class="instagram-card-image">
-              <img
-                src="images/insta-post-1.jpg"
-                alt="HP Garage Instagram Post 1"
-              />
+              <img src="images/insta-post-1.jpg" alt="HP Garage Instagram Post 1" loading="lazy" />
             </div>
             <div class="instagram-card-body">
-              <p class="instagram-card-label">
-                <i class="fab fa-instagram"></i> HP Garage
-              </p>
+              <p class="instagram-card-label"><i class="fab fa-instagram"></i> HP Garage</p>
               <span class="instagram-view-btn">View Post</span>
             </div>
           </a>
-
-          <!-- Post 2 -->
-          <a
-            href="https://www.instagram.com/p/DTJIt7_k6kg/?img_index=1"
-            target="_blank"
-            class="instagram-card"
-            aria-label="View Instagram post by HP Garage"
-          >
+          <a href="https://www.instagram.com/p/DTJIt7_k6kg/?img_index=1" target="_blank" rel="noopener" class="instagram-card" aria-label="View Instagram post">
             <div class="instagram-card-image">
-              <img
-                src="images/insta-post-2.jpg"
-                alt="HP Garage Instagram Post 2"
-              />
+              <img src="images/insta-post-2.jpg" alt="HP Garage Instagram Post 2" loading="lazy" />
             </div>
             <div class="instagram-card-body">
-              <p class="instagram-card-label">
-                <i class="fab fa-instagram"></i> HP Garage
-              </p>
+              <p class="instagram-card-label"><i class="fab fa-instagram"></i> HP Garage</p>
               <span class="instagram-view-btn">View Post</span>
             </div>
           </a>
-
-          <!-- Post 3 -->
-          <a
-            href="https://www.instagram.com/p/DTBdz7jE-7L/?img_index=4"
-            target="_blank"
-            class="instagram-card"
-            aria-label="View Instagram post by HP Garage"
-          >
+          <a href="https://www.instagram.com/p/DTBdz7jE-7L/?img_index=4" target="_blank" rel="noopener" class="instagram-card" aria-label="View Instagram post">
             <div class="instagram-card-image">
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                poster="images/insta-post-3-poster.jpg"
-              >
+              <video autoplay muted loop playsinline poster="images/insta-post-3-poster.jpg">
                 <source src="images/insta-post-3.mp4" type="video/mp4" />
               </video>
-              <button class="video-sound-btn" aria-label="Toggle sound">
-                <i class="fas fa-volume-xmark"></i>
-              </button>
+              <button class="video-sound-btn" aria-label="Toggle sound"><i class="fas fa-volume-xmark"></i></button>
             </div>
             <div class="instagram-card-body">
-              <p class="instagram-card-label">
-                <i class="fab fa-instagram"></i> HP Garage
-              </p>
+              <p class="instagram-card-label"><i class="fab fa-instagram"></i> HP Garage</p>
               <span class="instagram-view-btn">View Post</span>
             </div>
           </a>
         </div>
-
-        <!-- Follow Us CTA -->
         <div class="instagram-cta-wrapper">
-          <a
-            href="https://www.instagram.com/hpgarage_performance"
-            target="_blank"
-            class="cta-button"
-          >
+          <a href="https://www.instagram.com/hpgarage_performance" target="_blank" rel="noopener" class="cta-button primary">
             <i class="fab fa-instagram"></i> Follow Us on Instagram
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Reviews Section -->
-    <section id="reviews">
+    <!-- CTA banner -->
+    <section class="cta-banner">
       <div class="container">
-        <h2 class="section-title">Customer Reviews</h2>
-        <div class="reviews-slider-container">
-          <button class="review-nav-btn prev-btn">
-            <i class="fas fa-chevron-left"></i>
-          </button>
-
-          <div class="reviews-slider">
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "My bike went super smoooooth after being serviced at HP Garage!
-                They were very detail on servicing my bike and gave a very good
-                suggestion on which part that needs to be change or maybe just
-                need to be cleaned up! Beyond amazing honestly speaking. The
-                service time is quick too! And fair price as well. Very very
-                reliable place to service your bike!"
-              </p>
-              <p class="review-author">- Ari Iswara</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "Been using his service for years always transparent with
-                everything and never disappointed. Very recommended!!! There is
-                no doubt about his mechanical skills. Thanks Hendy for always
-                make bike smooth"
-              </p>
-              <p class="review-author">- Andi William</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "Great service by HP Garage. Travel 45 mins to get here and it
-                was totally worth it! Did an oil change, exhaust adjustment and
-                tons of small adjustments ( Throttle , suspension, brakes … ).
-                Everything is customised to my preferences and I loved it! More
-                importantly fair pricing as well , please come visit this work
-                shop , you're missing out lol . Thank you Hendy 🙏"
-              </p>
-              <p class="review-author">- Isaac Cheng</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "Just had a big service for my Yamaha R6 done by Hendy at HP
-                Garage. Got new tyre, coolant, brake flush, air filter, battery
-                and a full inspection. The bike has been lowered with a custom
-                kit before and he swapped it back to original R6 and I honestly
-                couldn't be happier. He went above and beyond, even cleaned the
-                bike and handed it back in perfect condition. His pricing was
-                incredibly competitive compared to other quotes I received, and
-                the quality of service was next level. I've definitely found my
-                go-to mechanic. Highly recommend Hendy to anyone who values
-                great work."
-              </p>
-              <p class="review-author">- Lawrence Tino</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "Best place to get your bike sorted out, from minor to major
-                service, tires replacement or any kind of repair and
-                maintenance, owner is really helpful and honest which made the
-                place is your perfect go to Bike shop. Been using the services
-                for many years and will continue on in the future for the
-                5⭐️services"
-              </p>
-              <p class="review-author">- Henry</p>
-            </div>
-
-            <div class="review-card">
-              <div class="review-stars">
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-                <i class="fas fa-star"></i>
-              </div>
-              <p class="review-text">
-                "Great motorcycle repair done by HP Garage! Fixed my Ninja's
-                engine leak within an hour. Very happy with the results and
-                comes with fair pricing! Gave them a call , get a quote and
-                bring to the shop. Highly recommend this place for services and
-                upgrade advice !!! THANK YOU HENDY 🥰"
-              </p>
-              <p class="review-author">- 金蘭儒</p>
-            </div>
-          </div>
-
-          <button class="review-nav-btn next-btn">
-            <i class="fas fa-chevron-right"></i>
-          </button>
-
-          <div class="review-indicators">
-            <span class="review-dot active" data-index="0"></span>
-            <span class="review-dot" data-index="1"></span>
-            <span class="review-dot" data-index="2"></span>
-            <span class="review-dot" data-index="3"></span>
-            <span class="review-dot" data-index="4"></span>
-            <span class="review-dot" data-index="5"></span>
-          </div>
-        </div>
-
-        <div class="google-reviews-link">
-          <a
-            href="https://www.google.com/search?sca_esv=d40b899f92a74c39&hl=en&sxsrf=AE3TifPDp-lillXWur9O1UiLUevqpnaOxQ:1752453148488&si=AMgyJEtREmoPL4P1I5IDCfuA8gybfVI2d5Uj7QMwYCZHKDZ-E0X4RNvFVUyfm8MHEz53nwwRht0ojjtR4vVQqwNoMxwYlsM1fZD8f6Z3JODnNIZckEojxt1bG6ICt4tJt5C665Ja4QbUYxJIfZZOMyS-PTF8dnCTjj-N23KaeiEh_gZSsiVp5_A%3D&q=HP+Garage+%7C+Sydney+Motorcycle+Service+%26+Repairs+Reviews&sa=X&ved=2ahUKEwjYt5rbjLuOAxXS-TgGHSWIH2IQ0bkNegQIIxAE&biw=1324&bih=729&dpr=2"
-            target="_blank"
-            class="btn"
-          >
-            <i class="fab fa-google"></i> See More Reviews on Google
-          </a>
+        <h2>Ready to get your bike back to its best?</h2>
+        <div class="cta-banner-actions">
+          <a href="#contact" class="cta-button primary">Book a Service</a>
+          <a href="services-pricing.html" class="cta-button outline">Get a Quote</a>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section id="contact">
       <div class="container">
         <h2 class="section-title">Visit Our Garage</h2>
+        <div class="accent-bar"></div>
         <div class="contact-wrapper">
-          <!-- Map Column -->
           <div class="map-container">
             <div class="map-placeholder" id="garage-map">
               <div class="skeleton-loader"></div>
             </div>
           </div>
-
-          <!-- Contact Details Column -->
           <div class="contact-details">
-            <!-- Address Block -->
             <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-map-marker-alt"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
               <div class="contact-info">
                 <h3>Visit Us</h3>
                 <address>
@@ -657,88 +331,42 @@
                   Banksmeadow, NSW 2019<br />
                   Australia
                 </address>
-                <button
-                  class="copy-address"
-                  data-address="HP Garage, Unit 7, 9 Meadow Way, Banksmeadow, NSW 2019, Australia"
-                >
+                <button class="copy-address" data-address="HP Garage, Unit 7, 9 Meadow Way, Banksmeadow, NSW 2019, Australia">
                   <i class="fas fa-copy"></i> Copy Address
                 </button>
               </div>
             </div>
-
-            <!-- Working Hours Block -->
             <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-clock"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-clock"></i></div>
               <div class="contact-info">
                 <h3>Working Hours</h3>
                 <div class="hours-container">
-                  <div class="day-hours" data-day="1">
-                    <span class="day">Monday:</span>
-                    <span class="hours">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="2">
-                    <span class="day">Tuesday:</span>
-                    <span class="hours">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="3">
-                    <span class="day">Wednesday:</span>
-                    <span class="hours">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="4">
-                    <span class="day">Thursday:</span>
-                    <span class="hours">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="5">
-                    <span class="day">Friday:</span>
-                    <span class="hours">9:00 AM - 5:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="6">
-                    <span class="day">Saturday:</span>
-                    <span class="hours">9:00 AM - 1:00 PM</span>
-                  </div>
-                  <div class="day-hours" data-day="0">
-                    <span class="day">Sunday:</span>
-                    <span class="hours">Closed</span>
-                  </div>
+                  <div class="day-hours" data-day="1"><span class="day">Monday</span><span class="hours">9:00 AM - 5:00 PM</span></div>
+                  <div class="day-hours" data-day="2"><span class="day">Tuesday</span><span class="hours">9:00 AM - 5:00 PM</span></div>
+                  <div class="day-hours" data-day="3"><span class="day">Wednesday</span><span class="hours">9:00 AM - 5:00 PM</span></div>
+                  <div class="day-hours" data-day="4"><span class="day">Thursday</span><span class="hours">9:00 AM - 5:00 PM</span></div>
+                  <div class="day-hours" data-day="5"><span class="day">Friday</span><span class="hours">9:00 AM - 5:00 PM</span></div>
+                  <div class="day-hours" data-day="6"><span class="day">Saturday</span><span class="hours">9:00 AM - 1:00 PM</span></div>
+                  <div class="day-hours" data-day="0"><span class="day">Sunday</span><span class="hours">Closed</span></div>
                 </div>
                 <div class="business-status">
                   <span class="status-indicator"></span>
                   <span class="status-text">Checking hours...</span>
                 </div>
-                <p class="special-note">
-                  Extended hours available by appointment
-                </p>
+                <p class="special-note">Extended hours available by appointment</p>
               </div>
             </div>
-
-            <!-- Contact Methods Block -->
             <div class="contact-card">
-              <div class="contact-icon">
-                <i class="fas fa-phone-alt"></i>
-              </div>
+              <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
               <div class="contact-info">
                 <h3>Call Us</h3>
-                <a href="tel:+61430006887" class="phone-number"
-                  >+61 430 006 887</a
-                >
+                <a href="tel:+61430006887" class="phone-number">+61 430 006 887</a>
                 <div class="contact-methods">
-                  <a href="https://wa.me/61430006887" class="whatsapp-button">
-                    <i class="fab fa-whatsapp"></i> WhatsApp
-                  </a>
-                  <a
-                    href="https://maps.google.com/?q=HP+Garage,+Unit+7/45+Green+St,+Banksmeadow,+NSW+2019,+Australia"
-                    class="directions-button"
-                    target="_blank"
-                  >
-                    <i class="fas fa-directions"></i> Get Directions
-                  </a>
+                  <a href="https://wa.me/61430006887" class="whatsapp-button" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+                  <a href="https://maps.google.com/?q=HP+Garage,+Unit+7,+9+Meadow+Way,+Banksmeadow,+NSW+2019" class="directions-button" target="_blank" rel="noopener"><i class="fas fa-directions"></i> Directions</a>
                 </div>
                 <div class="social-links">
-                  <a href="#" aria-label="Instagram">
-                    <i class="fab fa-instagram"></i>
-                  </a>
+                  <a href="https://www.instagram.com/hpgarage_performance" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                 </div>
               </div>
             </div>
@@ -750,9 +378,46 @@
     <!-- Footer -->
     <footer>
       <div class="container">
-        <p>&copy; 2025 HP Garage. All rights reserved.</p>
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>HP Garage</h4>
+            <address>
+              Unit 7, 9 Meadow Way<br />
+              Banksmeadow, NSW 2019<br />
+              Australia
+            </address>
+            <p>Sydney's trusted motorcycle service & repair shop. All brands. Honest pricing. Two decades of experience under one roof.</p>
+          </div>
+          <div class="footer-col">
+            <h4>Hours</h4>
+            <ul>
+              <li>Mon - Fri: 9:00 AM - 5:00 PM</li>
+              <li>Saturday: 9:00 AM - 1:00 PM</li>
+              <li>Sunday: Closed</li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="services-pricing.html">Services & Pricing</a></li>
+              <li><a href="blog.html">Blog</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="tel:+61430006887">+61 430 006 887</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 HP Garage. All rights reserved.</p>
+        </div>
       </div>
     </footer>
+
+    <!-- Sticky mobile CTA -->
+    <div class="sticky-mobile-cta" aria-label="Quick contact actions">
+      <a href="tel:+61430006887" class="call-btn"><i class="fas fa-phone-alt"></i> Call Now</a>
+      <a href="#contact" class="book-btn"><i class="fas fa-calendar-check"></i> Book Service</a>
+    </div>
 
     <script src="js/scripts.js"></script>
   </body>
