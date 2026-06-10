@@ -111,35 +111,46 @@ document.addEventListener('DOMContentLoaded', function () {
         const statusText = document.querySelector('.status-text');
         if (!dayHours.length || !statusIndicator || !statusText) return;
 
-        const now = new Date();
-        const day = now.getDay(); // 0 = Sunday
-        const hour = now.getHours();
-        const minute = now.getMinutes();
-        const minutes = hour * 60 + minute;
+        // Graceful fallback if the holiday module failed to load: keep the original
+        // time-only behaviour (Mon-Fri 9-5, Sat 9-1) so the badge never freezes.
+        if (!window.HPHolidays) {
+            const now = new Date();
+            const day = now.getDay();
+            const mins = now.getHours() * 60 + now.getMinutes();
+            const open = (day >= 1 && day <= 5 && mins >= 540 && mins < 1020) ||
+                         (day === 6 && mins >= 540 && mins < 780);
+            statusIndicator.classList.toggle('open', open);
+            statusIndicator.classList.toggle('closed', !open);
+            statusText.textContent = open ? 'Open Now' : 'Closed Now';
+            dayHours.forEach(d => d.classList.toggle('current', parseInt(d.dataset.day, 10) === day));
+            return;
+        }
 
+        const override = new URLSearchParams(window.location.search).get('holidayDebug');
+        const t = HPHolidays.sydneyNow(override);
+        const status = HPHolidays.statusFor(t);
+
+        statusIndicator.classList.toggle('open', status.state === 'open');
+        statusIndicator.classList.toggle('closed', status.state === 'closed');
+        statusText.textContent = status.text;
+
+        const wk = HPHolidays.weekDates(t.isoDate);
         dayHours.forEach(d => {
-            d.classList.remove('current');
-            if (parseInt(d.dataset.day) === day) d.classList.add('current');
+            const wd = parseInt(d.dataset.day, 10);
+            d.classList.toggle('current', wd === t.weekday);
+
+            const isHoliday = HPHolidays.isPublicHoliday(wk[wd]);
+            d.classList.toggle('holiday', isHoliday);
+            let tag = d.querySelector('.holiday-tag');
+            if (isHoliday && !tag) {
+                tag = document.createElement('span');
+                tag.className = 'holiday-tag';
+                tag.textContent = 'Public Holiday — Closed';
+                d.appendChild(tag);
+            } else if (!isHoliday && tag) {
+                tag.remove();
+            }
         });
-
-        let isOpen = false;
-        if (day >= 1 && day <= 5) {
-            // Mon-Fri 9:00 - 17:00
-            if (minutes >= 9 * 60 && minutes < 17 * 60) isOpen = true;
-        } else if (day === 6) {
-            // Sat 9:00 - 13:00
-            if (minutes >= 9 * 60 && minutes < 13 * 60) isOpen = true;
-        }
-
-        if (isOpen) {
-            statusIndicator.classList.add('open');
-            statusIndicator.classList.remove('closed');
-            statusText.textContent = 'Open Now';
-        } else {
-            statusIndicator.classList.add('closed');
-            statusIndicator.classList.remove('open');
-            statusText.textContent = 'Closed Now';
-        }
     };
     updateBusinessStatus();
     setInterval(updateBusinessStatus, 60000);
