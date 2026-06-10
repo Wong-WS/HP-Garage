@@ -15,7 +15,7 @@
     '2026-04-25', // Anzac Day (Sat)
     '2026-04-27', // Additional public holiday for Anzac Day (NSW 2026 arrangement)
     '2026-06-08', // King's Birthday
-    '2026-08-03', // Bank Holiday — applies to banks/finance; remove if HP Garage opens this day
+    '2026-08-03', // Bank Holiday — HP Garage closes this day (owner-confirmed 2026-06-10)
     '2026-10-05', // Labour Day
     '2026-12-25', // Christmas Day
     '2026-12-26', // Boxing Day (Sat)
@@ -30,7 +30,7 @@
     '2027-04-25', // Anzac Day (Sun)
     '2027-04-26', // Additional Anzac Monday — PROVISIONAL, confirm with NSW review outcome
     '2027-06-14', // King's Birthday
-    '2027-08-02', // Bank Holiday — see note above
+    '2027-08-02', // Bank Holiday — HP Garage closes this day (owner-confirmed 2026-06-10)
     '2027-10-04', // Labour Day
     '2027-12-25', // Christmas Day (Sat)
     '2027-12-26', // Boxing Day (Sun)
