@@ -1039,6 +1039,26 @@ nav ul li a.active {
   letter-spacing: 0.08em;
 }
 
+.day-hours.holiday {
+  flex-wrap: wrap;
+}
+
+.day-hours.holiday .hours {
+  text-decoration: line-through;
+  opacity: 0.5;
+}
+
+.holiday-tag {
+  flex-basis: 100%;
+  margin-top: 4px;
+  text-align: right;
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 .business-status {
   display: flex;
   align-items: center;
