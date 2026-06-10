@@ -334,7 +334,7 @@ nav ul li a.active {
 #home {
   min-height: 100vh;
   position: relative;
-  background: url("../images/hero-background.jpg") center/cover no-repeat;
+  background: url("../images/landing-page.jpg") center/cover no-repeat;
   display: flex;
   align-items: center;
   justify-content: center;
