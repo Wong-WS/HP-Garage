@@ -394,6 +394,12 @@ nav ul li a.active {
   padding: calc(var(--header-h) + 40px) 20px 40px;
 }
 
+.hero-strip--plain {
+  background-image: none;
+  background-color: var(--bg);
+  min-height: 0;
+}
+
 .hero-strip .overlay {
   position: absolute;
   inset: 0;
