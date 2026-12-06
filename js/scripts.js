@@ -4,6 +4,51 @@
 
 document.addEventListener('DOMContentLoaded', function () {
 
+    // ?holidayDebug=YYYY-MM-DD[THH:mm] pretends it's that Sydney date/time (for previewing).
+    const holidayDebug = new URLSearchParams(window.location.search).get('holidayDebug');
+
+    /* ----- Closure notice banner (dates live in js/holidays.js → CLOSURES) ----- */
+    (function closureNotice() {
+        if (!window.HPHolidays) return;
+        const today = HPHolidays.sydneyNow(holidayDebug).isoDate;
+        const c = HPHolidays.activeNotice(today);
+        if (!c) return;
+
+        const key = 'hp-notice-dismissed-' + c.start;
+        try { if (!holidayDebug && sessionStorage.getItem(key)) return; } catch (e) { /* storage blocked */ }
+
+        const f = HPHolidays.formatDate;
+        const reopen = f(c.reopen, { weekday: true });
+        const msg = today < c.start
+            ? '<strong>Holiday closure:</strong> we\'re closed ' + f(c.start, { noYear: true }) +
+              ' – ' + f(c.end) + '. Reopening ' + reopen + '.'
+            : '<strong>We\'re closed for the holidays.</strong> Reopening ' + reopen + '.';
+
+        const bar = document.createElement('div');
+        bar.className = 'site-notice';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', 'Holiday closure notice');
+        bar.innerHTML =
+            '<div class="container site-notice-inner">' +
+            '<i class="fas fa-calendar-check" aria-hidden="true"></i>' +
+            '<p>' + msg + '</p>' +
+            '<button type="button" class="site-notice-close" aria-label="Dismiss notice">&times;</button>' +
+            '</div>';
+        document.body.prepend(bar);
+
+        const root = document.documentElement;
+        const sync = () => root.style.setProperty('--notice-h', bar.offsetHeight + 'px');
+        sync();
+        window.addEventListener('resize', sync);
+
+        bar.querySelector('.site-notice-close').addEventListener('click', () => {
+            bar.remove();
+            window.removeEventListener('resize', sync);
+            root.style.setProperty('--notice-h', '0px');
+            try { sessionStorage.setItem(key, '1'); } catch (e) { /* storage blocked */ }
+        });
+    })();
+
     /* ----- Hamburger / mobile menu ----- */
     const hamburger = document.querySelector('.hamburger');
     const nav = document.querySelector('nav');
@@ -43,7 +88,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const target = document.querySelector(targetId);
             if (!target) return;
             e.preventDefault();
-            const offset = 80;
+            const headerEl = document.getElementById('header');
+            const offset = (headerEl ? headerEl.getBoundingClientRect().bottom : 72) + 8;
             const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
             window.scrollTo({ top, behavior: 'smooth' });
         });
@@ -126,8 +172,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const override = new URLSearchParams(window.location.search).get('holidayDebug');
-        const t = HPHolidays.sydneyNow(override);
+        const t = HPHolidays.sydneyNow(holidayDebug);
         const status = HPHolidays.statusFor(t);
 
         statusIndicator.classList.toggle('open', status.state === 'open');
@@ -139,15 +184,19 @@ document.addEventListener('DOMContentLoaded', function () {
             const wd = parseInt(d.dataset.day, 10);
             d.classList.toggle('current', wd === t.weekday);
 
-            const isHoliday = HPHolidays.isPublicHoliday(wk[wd]);
-            d.classList.toggle('holiday', isHoliday);
+            const label = HPHolidays.closureFor(wk[wd]) ? 'Holiday Break — Closed'
+                : HPHolidays.isPublicHoliday(wk[wd]) ? 'Public Holiday — Closed'
+                : null;
+            d.classList.toggle('holiday', !!label);
             let tag = d.querySelector('.holiday-tag');
-            if (isHoliday && !tag) {
-                tag = document.createElement('span');
-                tag.className = 'holiday-tag';
-                tag.textContent = 'Public Holiday — Closed';
-                d.appendChild(tag);
-            } else if (!isHoliday && tag) {
+            if (label) {
+                if (!tag) {
+                    tag = document.createElement('span');
+                    tag.className = 'holiday-tag';
+                    d.appendChild(tag);
+                }
+                tag.textContent = label;
+            } else if (tag) {
                 tag.remove();
             }
         });

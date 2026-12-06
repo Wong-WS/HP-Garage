@@ -20,6 +20,7 @@
   --font-body: "Roboto", -apple-system, BlinkMacSystemFont, sans-serif;
 
   --header-h: 72px;
+  --notice-h: 0px; /* set by JS while the closure banner is showing */
   --max-w: 1240px;
   --radius: 2px;
   --t: 0.2s ease;
@@ -47,6 +48,7 @@ body {
   color: var(--text);
   background: var(--bg);
   overflow-x: hidden;
+  padding-top: var(--notice-h);
   padding-bottom: 0;
 }
 
@@ -136,7 +138,7 @@ section {
 /* ----- Header ----- */
 #header {
   position: fixed;
-  top: 0;
+  top: var(--notice-h);
   left: 0;
   right: 0;
   height: var(--header-h);
@@ -146,6 +148,75 @@ section {
   border-bottom: 1px solid transparent;
   z-index: 1000;
   transition: background var(--t), border-color var(--t);
+}
+
+/* ----- Closure notice banner (injected by scripts.js) ----- */
+.site-notice {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1001;
+  background: var(--accent);
+  color: #fff;
+}
+
+.site-notice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+  position: relative;
+}
+
+.site-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.site-notice strong {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.site-notice-close {
+  flex-shrink: 0;
+  margin-left: 6px;
+  background: none;
+  border: 0;
+  color: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.8;
+  padding: 0 4px;
+}
+
+.site-notice-close:hover,
+.site-notice-close:focus-visible {
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .site-notice-inner {
+    justify-content: flex-start;
+  }
+  .site-notice p {
+    font-size: 0.8rem;
+    text-align: left;
+  }
+  .site-notice i {
+    display: none;
+  }
+  .site-notice-close {
+    margin-left: auto;
+  }
 }
 
 #header.scrolled {

@@ -42,6 +42,38 @@
     return NSW_PUBLIC_HOLIDAYS.has(iso);
   }
 
+  // Extended shop closures (owner holidays). All dates 'YYYY-MM-DD', inclusive.
+  //   start/end  — first and last closed day
+  //   reopen     — first day back (shown in the banner)
+  //   noticeFrom — first day the site-wide banner appears (it disappears after `end`)
+  // Add a new entry for each future closure; old entries can stay, they simply expire.
+  const CLOSURES = [
+    { start: '2026-12-10', end: '2027-01-03', reopen: '2027-01-04', noticeFrom: '2026-12-01' },
+  ];
+
+  // ISO date strings compare correctly as plain strings.
+  function closureFor(iso) {
+    return CLOSURES.find(c => iso >= c.start && iso <= c.end) || null;
+  }
+
+  // Closure whose banner should be showing on `iso` (upcoming or in progress).
+  function activeNotice(iso) {
+    return CLOSURES.find(c => iso >= c.noticeFrom && iso <= c.end) || null;
+  }
+
+  const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  // '2027-01-04' -> '4 Jan 2027' (or 'Monday 4 Jan 2027' with opts.weekday, '4 Jan' with opts.noYear).
+  function formatDate(iso, opts) {
+    opts = opts || {};
+    const [y, m, d] = iso.split('-').map(Number);
+    let out = d + ' ' + MONTH_NAMES[m - 1];
+    if (!opts.noYear) out += ' ' + y;
+    if (opts.weekday) out = DAY_NAMES[new Date(Date.UTC(y, m - 1, d)).getUTCDay()] + ' ' + out;
+    return out;
+  }
+
   // Current moment in Australia/Sydney as { isoDate, weekday (0=Sun..6=Sat), minutes (0-1439) }.
   // overrideIso: optional 'YYYY-MM-DD' or 'YYYY-MM-DDTHH:mm' forcing a wall-clock Sydney datetime
   // (used for manual/automated testing). Defaults the time to noon when omitted.
@@ -87,8 +119,11 @@
     return false;
   }
 
-  // Full status. t = { isoDate, weekday, minutes }. Holiday overrides the time check.
+  // Full status. t = { isoDate, weekday, minutes }. Closures and holidays override the time check.
   function statusFor(t) {
+    if (closureFor(t.isoDate)) {
+      return { state: 'closed', holiday: true, text: 'Closed — Holiday Break' };
+    }
     if (isPublicHoliday(t.isoDate)) {
       return { state: 'closed', holiday: true, text: 'Closed — Public Holiday' };
     }
@@ -116,7 +151,10 @@
     return out;
   }
 
-  const api = { NSW_PUBLIC_HOLIDAYS, isPublicHoliday, sydneyNow, isOpenAt, statusFor, weekDates };
+  const api = {
+    NSW_PUBLIC_HOLIDAYS, CLOSURES, isPublicHoliday, closureFor, activeNotice, formatDate,
+    sydneyNow, isOpenAt, statusFor, weekDates,
+  };
   if (typeof module !== 'undefined' && module.exports) {
     module.exports = api;
   } else {

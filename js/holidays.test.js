@@ -16,7 +16,7 @@ assert.strictEqual(H.isOpenAt({ weekday: 0, minutes: 10 * 60 }), false, 'Sun clo
 
 // statusFor — holiday overrides open time
 assert.deepStrictEqual(
-  H.statusFor({ isoDate: '2026-12-25', weekday: 5, minutes: 10 * 60 }),
+  H.statusFor({ isoDate: '2027-01-26', weekday: 2, minutes: 10 * 60 }),
   { state: 'closed', holiday: true, text: 'Closed — Public Holiday' }, 'holiday during open hours -> closed');
 assert.deepStrictEqual(
   H.statusFor({ isoDate: '2026-06-10', weekday: 3, minutes: 10 * 60 }),
@@ -60,5 +60,27 @@ assert.strictEqual(H.isPublicHoliday('2027-04-24'), false, 'day before Anzac 202
 const wkYr = H.weekDates('2026-12-31');
 assert.strictEqual(wkYr[1], '2026-12-28', 'Mon of the week spanning the year boundary');
 assert.strictEqual(wkYr[0], '2027-01-03', 'Sun of that week falls in 2027');
+
+// Holiday closure 10 Dec 2026 - 3 Jan 2027
+assert.strictEqual(H.closureFor('2026-12-09'), null, 'day before closure is not closed');
+assert.ok(H.closureFor('2026-12-10'), 'first closure day');
+assert.ok(H.closureFor('2027-01-03'), 'last closure day');
+assert.strictEqual(H.closureFor('2027-01-04'), null, 'reopen day is not closed');
+assert.deepStrictEqual(
+  H.statusFor({ isoDate: '2026-12-15', weekday: 2, minutes: 10 * 60 }),
+  { state: 'closed', holiday: true, text: 'Closed — Holiday Break' }, 'Tue 10:00 in closure -> closed');
+assert.deepStrictEqual(
+  H.statusFor({ isoDate: '2027-01-04', weekday: 1, minutes: 10 * 60 }),
+  { state: 'open', holiday: false, text: 'Open Now' }, 'reopen Mon 10:00 -> open');
+
+// Banner window: from noticeFrom through the last closed day
+assert.strictEqual(H.activeNotice('2026-11-30'), null, 'no banner before noticeFrom');
+assert.ok(H.activeNotice('2026-12-06'), 'banner shows ahead of the closure');
+assert.ok(H.activeNotice('2027-01-03'), 'banner shows on last closed day');
+assert.strictEqual(H.activeNotice('2027-01-04'), null, 'banner gone once reopened');
+
+// formatDate
+assert.strictEqual(H.formatDate('2027-01-04', { weekday: true }), 'Monday 4 Jan 2027');
+assert.strictEqual(H.formatDate('2026-12-10', { noYear: true }), '10 Dec');
 
 console.log('All holidays.js tests passed.');
